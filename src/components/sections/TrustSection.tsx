@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiLock, FiZap, FiCamera, FiCheckCircle, FiUsers, FiX, FiDownload } from 'react-icons/fi'
+import { FiLock, FiZap, FiCamera, FiCheckCircle, FiUsers, FiX, FiDownload, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { MdGavel } from 'react-icons/md'
 
 interface Certificate {
@@ -11,6 +11,14 @@ interface Certificate {
 
 const TrustSection = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null)
+  const sliderRef = useRef<HTMLDivElement>(null)
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (sliderRef.current) {
+      const scrollAmount = direction === 'left' ? -350 : 350
+      sliderRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' })
+    }
+  }
 
   const trustPoints = [
     {
@@ -48,7 +56,8 @@ const TrustSection = () => {
   const certificates: Certificate[] = [
     { id: 1, title: 'MSME Udyam Registration', image: '/1.png' },
     { id: 2, title: 'PAY1 Money Transfer Authorization', image: '/2.png' },
-    { id: 3, title: 'Business Certification', image: '/3.png' }
+    { id: 3, title: 'Business Certification', image: '/3.png' },
+    { id: 4, title: 'Union Bank of India - Bank Mitra', image: '/4.png' }
   ]
 
   const containerVariants = {
@@ -134,21 +143,38 @@ const TrustSection = () => {
             </p>
           </motion.div>
 
-          {/* Certificates Grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10"
-          >
-            {certificates.map((cert) => (
-              <motion.div
-                key={cert.id}
-                variants={itemVariants}
-                whileHover={{ y: -10 }}
-                className="group relative bg-[#111111] border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-400/50 transition-all duration-300 flex flex-col h-full hover:shadow-[0_0_30px_rgba(255,215,0,0.15)]"
-              >
+          {/* Certificates Slider */}
+          <div className="relative group mx-auto mb-8 px-8 sm:px-12 md:px-0 max-w-6xl">
+            {/* Navigation Buttons for Desktop */}
+            <button
+              onClick={() => scroll('left')}
+              className="absolute left-0 -ml-4 md:-ml-12 top-1/2 -translate-y-1/2 z-20 p-2 sm:p-3 bg-black hover:bg-primary hover:text-black text-white rounded-full transition-all border border-white/20 shadow-[0_0_15px_rgba(0,0,0,0.5)] hidden sm:flex"
+            >
+              <FiChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+            <button
+              onClick={() => scroll('right')}
+              className="absolute right-0 -mr-4 md:-mr-12 top-1/2 -translate-y-1/2 z-20 p-2 sm:p-3 bg-black hover:bg-primary hover:text-black text-white rounded-full transition-all border border-white/20 shadow-[0_0_15px_rgba(0,0,0,0.5)] hidden sm:flex"
+            >
+              <FiChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+
+            <motion.div
+              ref={sliderRef}
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0 }}
+              className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 pt-4 relative z-10 [&::-webkit-scrollbar]:hidden"
+              style={{ msOverflowStyle: 'none', scrollbarWidth: 'none' }}
+            >
+              {certificates.map((cert) => (
+                <motion.div
+                  key={cert.id}
+                  variants={itemVariants}
+                  whileHover={{ y: -10 }}
+                  className="snap-center shrink-0 w-[280px] sm:w-[320px] group/card relative bg-[#111111] border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-400/50 transition-all duration-300 flex flex-col hover:shadow-[0_0_30px_rgba(255,215,0,0.15)]"
+                >
                 {/* Image Preview Container */}
                 <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-white/5 p-4 flex items-center justify-center">
                   <motion.div
@@ -180,7 +206,8 @@ const TrustSection = () => {
                 </div>
               </motion.div>
             ))}
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
 

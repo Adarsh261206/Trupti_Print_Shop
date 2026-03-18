@@ -7,8 +7,14 @@ function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const service = services.find((s) => s.id === id)
-  const [activeTab, setActiveTab] = useState<'documents' | 'faq'>('documents')
+  const [activeTab, setActiveTab] = useState<string>(service?.offeredServices?.length ? 'services' : 'documents')
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
+  
+  const availableTabs = [
+    ...(service?.offeredServices && service.offeredServices.length > 0 ? ['services'] : []),
+    'documents',
+    'faq'
+  ]
 
   if (!service) {
     return (
@@ -115,15 +121,15 @@ function ServiceDetailPage() {
           transition={{ duration: 0.8 }}
           className="mb-8"
         >
-          <div className="flex gap-4 border-b-2 border-gray-200 mb-8">
-            {['documents', 'faq'].map((tab) => (
+          <div className="flex gap-4 border-b-2 border-gray-200 mb-8 overflow-x-auto whitespace-nowrap">
+            {availableTabs.map((tab) => (
               <button
                 key={tab}
-                onClick={() => setActiveTab(tab as any)}
+                onClick={() => setActiveTab(tab)}
                 className={`pb-4 px-4 font-bold text-lg transition relative ${activeTab === tab ? 'text-primary' : 'text-gray-600 hover:text-black'
                   }`}
               >
-                {tab === 'documents' ? 'Required Documents' : 'FAQ'}
+                {tab === 'documents' ? 'Required Documents' : tab === 'services' ? 'Services' : 'FAQ'}
                 {activeTab === tab && (
                   <motion.div
                     layoutId="underline"
@@ -135,6 +141,27 @@ function ServiceDetailPage() {
           </div>
 
           {/* Tab Content */}
+          {activeTab === 'services' && service.offeredServices && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-3"
+            >
+              {service.offeredServices.map((offeredService, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="p-4 bg-gray-50 rounded-lg border-l-4 border-primary flex items-center"
+                >
+                  <span className="text-xl mr-3">✨</span>
+                  <span className="text-black font-medium">{offeredService}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+
           {activeTab === 'documents' && (
             <motion.div
               initial={{ opacity: 0 }}

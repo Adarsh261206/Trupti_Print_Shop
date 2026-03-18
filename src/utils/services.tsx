@@ -11,6 +11,7 @@ import {
   FiFileText,
   FiUserCheck,
   FiHeart,
+  FiBook,
 } from 'react-icons/fi'
 
 export interface Service {
@@ -23,6 +24,7 @@ export interface Service {
   processingTime: string
   charges?: string[]
   documents: string[]
+  offeredServices?: string[]
   faq: Array<{
     question: string
     answer: string
@@ -35,11 +37,11 @@ export const services: Service[] = [
     title: 'Xerox Services',
     shortDesc: 'High-quality document copying and printing',
     fullDesc:
-      'Professional xeroxing services with high-quality output. We offer both black & white and color copying with competitive rates and quick turnaround times.',
+      'If you want to print both side of the document then it will cost you ₹3 per page. If you want to print both side of the document for 50 to 100 pages we will charge you ₹2.5 per page. If you want to print both side of the document for more than 100 pages we will charge you ₹2 per page',
     icon: <FiCopy />,
     image: '/xerox.webp',
     processingTime: '5-10 minutes',
-    charges: ['₹1-2 per B&W page', '₹5-10 per color page'],
+    charges: ['₹2 per page'],
     documents: ['Original document to be photocopied'],
     faq: [
       {
@@ -57,11 +59,11 @@ export const services: Service[] = [
     title: 'Colour Print',
     shortDesc: 'Professional color printing services',
     fullDesc:
-      'High-resolution color printing perfect for brochures, flyers, posters, and promotional materials. We use premium quality paper and inks.',
+      'For colour print we will charge ₹10 per page. If you want to print 25 to 50 pages we will charge you ₹8 per page. If you want to print 100 to 200 pages we will charge you ₹6 per page. If to want print more than 200 pages we will charge you ₹5 per page. We also print on A3 size paper for ₹20 per page. We use premium quality paper and inks.',
     icon: <FiPrinter />,
     image: '/color-Xerox.webp',
     processingTime: '2-3 business days',
-    charges: ['₹5-15 per print depending on size'],
+    charges: ['₹5-10 per page depending on the quantity'],
     documents: ['Digital file (PDF, JPG, PNG)', 'Specifications and quantity needed'],
     faq: [
       {
@@ -79,12 +81,18 @@ export const services: Service[] = [
     title: 'PAN Card',
     shortDesc: 'Pan card application and assistance',
     fullDesc:
-      'Complete assistance with PAN card application including form filling, verification, and submission to Income Tax Department.',
+      'NSDL PAN CARD AUTHORIZED CENTER. Complete assistance with PAN card application including form filling, verification, and submission to Income Tax Department.',
     icon: <FiCreditCard />,
     image: '/pan-card.webp',
     processingTime: '7-10 business days',
     charges: ['₹100-150 service fee'],
     documents: ['Aadhar card', 'Passport/Voter ID/Driving License', 'Address Proof', 'Photograph'],
+    offeredServices: [
+      'New PAN Card Application',
+      'PAN Card Correction / Update',
+      'Reprint / Duplicate PAN Card',
+      'Link PAN with Aadhar',
+    ],
     faq: [
       {
         question: 'How long does PAN card take to arrive?',
@@ -107,6 +115,15 @@ export const services: Service[] = [
     processingTime: '5-7 business days',
     charges: ['₹50-100 service fee'],
     documents: ['Current Aadhar card', 'New address proof', 'Identification document'],
+    offeredServices: [
+      'New Aadhar Card (3 months to 12 years age only)',
+      'Aadhar Card Update',
+      'Biometric Update',
+      'Change of Name After Marriage',
+      'Spelling Mistake Correction in Aadhar',
+      'Photo & Mobile Update',
+      'Male or Female Gender Correction',
+    ],
     faq: [
       {
         question: 'Can I update my address online?',
@@ -127,7 +144,7 @@ export const services: Service[] = [
     icon: <FiClipboard />,
     image: '/lamination.jpg',
     processingTime: '15-30 minutes',
-    charges: ['₹5-20 per document depending on size'],
+    charges: ['₹10-40 per document depending on size'],
     documents: ['Document or photo to be laminated'],
     faq: [
       {
@@ -147,9 +164,9 @@ export const services: Service[] = [
     fullDesc:
       'Studio-quality passport photographs meeting international standards. We ensure proper size, background, and formatting per government requirements.',
     icon: <FiCamera />,
-    image: '/passport.jpg',
+    image: '/passport1.jpeg',
     processingTime: '10-15 minutes',
-    charges: ['₹50-100 for 12 copies'],
+    charges: ['₹30-50 for 12 - 46 copies'],
     documents: ['Your presence for photo'],
     faq: [
       {
@@ -238,7 +255,7 @@ export const services: Service[] = [
     image: '/E-shram-Card.webp',
     processingTime: '2-3 days',
     charges: ['₹50-100 service fee'],
-    documents: ['Aadhar card', 'Bank account details', 'Mobile number'],
+    documents: ['Aadhar card with linked mobile number', 'Bank account details', 'Nominee details'],
     faq: [
       {
         question: 'Who is eligible for E-Shram card?',
@@ -260,7 +277,7 @@ export const services: Service[] = [
     image: '/ayushman-card.jpg',
     processingTime: '3-5 business days',
     charges: ['₹50-100 service fee'],
-    documents: ['Aadhar card', 'Ration card or address proof', 'Family income certificate'],
+    documents: ['Aadhar card with linked mobile number', 'Ration card or address proof', 'Nominee details'],
     faq: [
       {
         question: 'How much health coverage does Ayushman provide?',
@@ -269,6 +286,262 @@ export const services: Service[] = [
       {
         question: 'Which hospitals accept Ayushman card?',
         answer: 'All empaneled hospitals in the PMJAY network accept the card.',
+      },
+    ],
+  },
+  {
+    id: 'spiral-binding',
+    title: 'Spiral Binding',
+    shortDesc: 'Professional spiral binding for documents and projects',
+    fullDesc:
+      'High-quality spiral binding services for your documents, reports, and student projects. Fast and durable binding to keep your pages secure. For students we provide spiral binding at ₹20 per binding.',
+    icon: <FiBook />,
+    image: '/spiral-binding.jpg', // Placeholder image
+    processingTime: '10-20 minutes',
+    charges: ['₹25 per binding', '₹20 for student spiral binding'],
+    documents: ['Printed pages or documents to be bound'],
+    offeredServices: [
+      'Spiral Binding',
+      'Student Spiral Binding'
+    ],
+    faq: [
+      {
+        question: 'Do you provide covers for spiral binding?',
+        answer: 'Yes, we provide standard transparent front covers and solid thick back covers.',
+      },
+      {
+        question: 'How long does spiral binding take?',
+        answer: 'Wait time is typically 10 to 20 minutes.',
+      },
+    ],
+  },
+  {
+    id: 'smart-cards',
+    title: 'Smart Cards',
+    shortDesc: 'High-quality PVC smart card printing',
+    fullDesc:
+      'Get your important documents printed on durable, high-quality PVC smart cards. They are easy to carry in your wallet, long-lasting, and water-resistant.',
+    icon: <FiCreditCard />,
+    image: '/smart-cards.png', // Placeholder image
+    processingTime: '10-15 minutes',
+    charges: ['₹80 per card'],
+    documents: ['Soft copy of the document or original physical copy'],
+    offeredServices: [
+      'Aadhar Smart Card',
+      'PAN Smart Card',
+      'Voter ID Smart Card',
+      'ID Smart Card',
+      'Scan Copy Smart Card',
+      'QR Code Smart Card'
+    ],
+    faq: [
+      {
+        question: 'What is a smart card?',
+        answer: 'A smart card is a durable PVC card similar to an ATM card, making your IDs long-lasting and water-resistant.',
+      },
+      {
+        question: 'Can any document be printed as a smart card?',
+        answer: 'Standard IDs like Aadhar, PAN, Voter ID, and other wallet-sized cards work perfectly.',
+      },
+    ],
+  },
+  {
+    id: 'udyam-aadhar',
+    title: 'Udyam Aadhar (MSME)',
+    shortDesc: 'MSME registration certificate for businesses',
+    fullDesc:
+      'Complete assistance with Udyam Aadhar (MSME Certificate) registration for small and medium enterprises. Essential for formalizing your business and availing government schemes.',
+    icon: <FiFileText />,
+    image: '/udyam.png', // Placeholder
+    processingTime: '2-4 business days',
+    charges: ['Contact for pricing'],
+    documents: [
+      'Aadhar Card',
+      'PAN Card',
+      'Bank Details',
+      'Email ID & Mobile Number'
+    ],
+    faq: [
+      {
+        question: 'Is Udyam Aadhar mandatory?',
+        answer: 'It is highly recommended as it acts as proof of business and provides access to various MSME subsidies and benefits.',
+      },
+    ],
+  },
+  {
+    id: 'gumasta',
+    title: 'Gumasta (Shop License)',
+    shortDesc: 'Shop & Establishment Certificate',
+    fullDesc:
+      'Assistance with Gumasta (Shop & Establishment Certificate) registration, which is legally required to operate commercial establishments and shops.',
+    icon: <FiHome />,
+    image: '/Gumasta.png', // Placeholder
+    processingTime: '5-10 business days',
+    charges: ['Contact for pricing'],
+    documents: [
+      '1 Photo',
+      'Aadhar Card',
+      'Address Proof',
+      'Email ID & Mobile Number',
+      'Signature',
+      'Nature of Business'
+    ],
+    faq: [
+      {
+        question: 'Who needs a Gumasta License?',
+        answer: 'Every business, shop, or commercial establishment needs this license to operate legally within municipal limits.',
+      },
+    ],
+  },
+  {
+    id: 'gazette-name-change',
+    title: 'Gazette (Name Change)',
+    shortDesc: 'Name change in official certificates',
+    fullDesc:
+      'Complete assistance with official name change procedures in the Gazette. This is legally required for updating names on certificates after marriage, spelling mistakes, or personal preference.',
+    icon: <FiFileText />,
+    image: '/gazette.webp', // Placeholder
+    processingTime: '15-30 days',
+    charges: ['Contact for pricing'],
+    documents: [
+      '1 Photo',
+      'Aadhar Card',
+      'PAN Card',
+      'Birth Certificate or Leaving Certificate',
+      'Marriage Certificate or Marriage Card'
+    ],
+    faq: [
+      {
+        question: 'Why is a Gazette notification required?',
+        answer: 'A Gazette notification is a legally recognized document for name change across all government and private institutions.',
+      },
+    ],
+  },
+  {
+    id: 'pcc',
+    title: 'PCC (Police Clearance)',
+    shortDesc: 'Police Clearance Certificate for employment or travel',
+    fullDesc:
+      'Complete assistance with applying for a Police Clearance Certificate (PCC). Usually required for visa processing, immigration, or certain employment applications.',
+    icon: <FiFileText />,
+    image: '/pcc.jpg', // Placeholder
+    processingTime: '15-20 days',
+    charges: ['Contact for pricing'],
+    documents: [
+      'Photo',
+      'PAN Card',
+      'Aadhar Card',
+      'Job NOC Letter',
+      'Leaving or Birth Certificate',
+      'Residence Proof',
+      '2 Witness Name, Address & Mobile Number'
+    ],
+    faq: [
+      {
+        question: 'Why is a PCC needed?',
+        answer: 'A Police Clearance Certificate is often required for immigration, foreign travel, or by some employers to verify you do not have a criminal record.',
+      },
+    ],
+  },
+  {
+    id: 'food-licence',
+    title: 'Food Licence (FSSAI)',
+    shortDesc: 'FSSAI food registration for businesses',
+    fullDesc:
+      'Complete assistance with applying for an FSSAI Food Licence. This is a mandatory requirement for any business involved in the manufacturing, processing, storage, distribution, or sale of food products.',
+    icon: <FiFileText />,
+    image: '/food.jpg', // Placeholder
+    processingTime: '7-15 days',
+    charges: ['Contact for pricing'],
+    documents: [
+      'Aadhar Card',
+      'PAN Card',
+      '1 Photo',
+      'Light Bill',
+      'Rental Agreement or Owner NOC Letter'
+    ],
+    faq: [
+      {
+        question: 'Is a Food Licence mandatory?',
+        answer: 'Yes, it is legally mandatory for any business involved with food to have an FSSAI registration/licence.',
+      },
+    ],
+  },
+  {
+    id: 'credit-card-withdrawal',
+    title: 'Credit Card Withdrawal',
+    shortDesc: 'Cash withdrawal and bank transfer from Credit Card',
+    fullDesc:
+      'Conveniently withdraw cash or transfer money to your bank account directly from your Credit Card at nominal charges.',
+    icon: <FiCreditCard />,
+    image: '/card.webp', // Placeholder
+    processingTime: 'Instant',
+    charges: ['4% for Bank Transfer', '3% for Cash Withdrawal'],
+    documents: [
+      'Credit Card',
+      'Bank Account Details (for transfer)',
+      'ID Proof'
+    ],
+    offeredServices: [
+      'Transfer to Bank Account',
+      'Cash Withdrawal'
+    ],
+    faq: [
+      {
+        question: 'How long does the transfer take?',
+        answer: 'The transaction is usually instant or completed within a few minutes.',
+      },
+    ],
+  },
+  {
+    id: 'bill-payments',
+    title: 'Electricity & Bill Payments',
+    shortDesc: 'Pay Electricity, LIC, and Credit Card bills easily',
+    fullDesc:
+      'Fast and secure online bill payment services. Skip the long lines and pay your electricity bills, LIC premiums, and credit card bills directly with us.',
+    icon: <FiFileText />,
+    image: '/maha.webp', // Placeholder
+    processingTime: 'Instant',
+    charges: ['Nominal service charge applies'],
+    documents: [
+      'Bill Copy / Customer ID',
+      'Policy Number (for LIC)'
+    ],
+    offeredServices: [
+      'Electricity Bill Payment',
+      'LIC Bill Payment Online',
+      'Credit Card Bill Payment'
+    ],
+    faq: [
+      {
+        question: 'Will I get a receipt for the payment?',
+        answer: 'Yes, an instant payment confirmation and receipt will be provided upon successful transaction.',
+      },
+    ],
+  },
+  {
+    id: 'lost-documents',
+    title: 'Duplicate / Lost Documents',
+    shortDesc: 'Assistance for missing Driving Licence, RC & more',
+    fullDesc:
+      'Lost your Driving Licence, Vehicle RC, or other important documents? We provide complete assistance with applying for duplicate documents and registering FIRs for lost items.',
+    icon: <FiFileText />,
+    image: '/lost-licence.jpeg',
+    processingTime: 'Varies by document',
+    charges: ['Contact for pricing'],
+    documents: [
+      'Aadhar Card',
+      'Details of the lost document',
+      'FIR or Police NCR Copy'
+    ],
+    faq: [
+      {
+        question: 'Is an FIR required for a lost driving licence?',
+        answer: 'Yes, an NCR (Non-Cognizable Report) or FIR is generally required to apply for a duplicate Driving Licence or RC.',
+      },
+      {
+        question: 'Can you help file the missing report online?',
+        answer: 'Yes, we can assist you with filing the necessary lost report online.',
       },
     ],
   },
