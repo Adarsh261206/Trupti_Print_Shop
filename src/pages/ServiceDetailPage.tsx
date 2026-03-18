@@ -2,6 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { services } from '../utils/services'
+import XeroxCalculator from '../components/calculator/XeroxCalculator'
 
 function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -221,6 +222,11 @@ function ServiceDetailPage() {
             </motion.div>
           )}
         </motion.div>
+
+        {/* Xerox Calculator Component */}
+        {service.id === 'xerox' && (
+          <XeroxCalculator />
+        )}
 
         {/* CTA */}
         <motion.div

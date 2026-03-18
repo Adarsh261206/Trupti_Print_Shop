@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { FiPhone, FiMapPin } from 'react-icons/fi'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FaWhatsapp, FaCalculator } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 
 export default function FloatingButtons() {
   const actions = [
@@ -22,25 +23,49 @@ export default function FloatingButtons() {
       link: 'https://www.google.com/maps/place/TRUPTI+ENTERPRISES/@19.1863664,73.0394328,712m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3be7bfa98d4a59c7:0x9c4b14930000000!8m2!3d19.1863664!4d73.0420077!16s%2Fg%2F11rdx438p8?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D',
       color: 'bg-blue-500',
     },
+    {
+      icon: <FaCalculator />,
+      label: 'Calculator',
+      link: '/service/xerox',
+      color: 'bg-gray-900',
+    },
   ]
 
   return (
     <>
       {/* Mobile Sticky Bar */}
       <div className="fixed bottom-0 left-0 right-0 md:hidden bg-white border-t border-black/10 shadow-2xl z-40">
-        <div className="flex items-center justify-around px-4 py-3">
-          {actions.map((action) => (
-            <a
-              key={action.label}
-              href={action.link}
-              target={action.link.startsWith('https') ? '_blank' : undefined}
-              rel={action.link.startsWith('https') ? 'noopener noreferrer' : undefined}
-              className={`flex flex-col items-center space-y-1 ${action.color} text-white px-4 py-2 rounded-lg font-medium text-sm transition hover:opacity-90`}
-            >
-              <span className="text-xl">{action.icon}</span>
-              <span className="text-xs">{action.label}</span>
-            </a>
-          ))}
+        <div className="flex items-center justify-between px-2 py-3 space-x-2">
+          {actions.map((action) => {
+            const isExternal = action.link.startsWith('http') || action.link.startsWith('tel')
+            const content = (
+              <>
+                <span className="text-xl mb-1">{action.icon}</span>
+                <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">{action.label}</span>
+              </>
+            )
+            const btnClass = `flex flex-col items-center justify-center flex-1 py-2 ${action.color} text-white rounded-lg transition hover:opacity-90 shadow-sm`
+
+            if (isExternal) {
+              return (
+                <a
+                  key={action.label}
+                  href={action.link}
+                  target={action.link.startsWith('http') ? '_blank' : undefined}
+                  rel={action.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={btnClass}
+                >
+                  {content}
+                </a>
+              )
+            }
+
+            return (
+              <Link key={action.label} to={action.link} className={btnClass}>
+                {content}
+              </Link>
+            )
+          })}
         </div>
       </div>
 
