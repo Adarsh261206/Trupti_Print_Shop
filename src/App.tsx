@@ -10,16 +10,26 @@ import ServiceDetailPage from './pages/ServiceDetailPage'
 import SplashScreen from './components/common/SplashScreen'
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true)
+  const [showSplash, setShowSplash] = useState(() => {
+    // Check if we've already shown the splash screen in this session
+    return !sessionStorage.getItem('splashShown')
+  })
 
   useEffect(() => {
-    // Unconditionally show the splash screen for 6.5 seconds on every load/reload
+    if (!showSplash) {
+      // CRITICAL FIX: If we skip the splash screen, let the hero section know immediately!
+      window.dispatchEvent(new Event('splashComplete'))
+      return
+    }
+
+    // Show splash screen for 3 seconds on initial load
     const timer = setTimeout(() => {
       setShowSplash(false)
-    }, 6500)
+      sessionStorage.setItem('splashShown', 'true')
+    }, 3000)
 
     return () => clearTimeout(timer)
-  }, [])
+  }, [showSplash])
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,

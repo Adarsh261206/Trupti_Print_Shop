@@ -5,8 +5,8 @@ const SplashScreen = () => {
     const [progress, setProgress] = useState(0)
 
     useEffect(() => {
-        const duration = 5000 // 5 seconds for loading
-        const interval = 50 // update every 50ms
+        const duration = 3000 // 1.5 seconds for loading
+        const interval = 40 // update every 30ms
         const steps = duration / interval
         let currentStep = 0
 
@@ -25,8 +25,8 @@ const SplashScreen = () => {
             initial={{ opacity: 1 }}
             exit={{
                 opacity: 0,
-                scale: 1.1,
-                filter: "blur(10px)",
+                scale: 1.05,
+                filter: "blur(5px)",
                 transition: {
                     duration: 1.5,
                     ease: 'easeInOut',
@@ -109,7 +109,7 @@ const SplashScreen = () => {
                             className="absolute top-0 left-0 h-full bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-200 shadow-[0_0_10px_rgba(255,215,0,0.6)]"
                             initial={{ width: '0%' }}
                             animate={{ width: '100%' }}
-                            transition={{ duration: 5, ease: 'easeOut' }}
+                            transition={{ duration: 3.5, ease: 'easeOut' }}
                         />
                     </div>
 
