@@ -6,7 +6,7 @@ A modern, high-performance React + Vite website for TRUPTI ENTERPRISES, featurin
 
 This is a static, conversion-focused website built with modern web technologies to deliver:
 - **Premium Digital Experience**: Polished, intentional design with smooth animations
-- **Fast Performance**: Optimized for mobile-first delivery with <2s load times
+- **Fast Performance**: Optimized for mobile-first delivery with <2s load times.
 - **Service Showcase**: Clear presentation of 11+ professional services.
 - **User Engagement**: Interactive elements, smooth scrolling, and dynamic animations
 
