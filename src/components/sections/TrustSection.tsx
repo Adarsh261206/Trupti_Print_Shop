@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiLock, FiZap, FiCamera, FiCheckCircle, FiUsers, FiX, FiDownload, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FiLock, FiZap, FiCamera, FiCheckCircle, FiUsers, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { MdGavel } from 'react-icons/md'
 
 interface Certificate {
@@ -235,14 +235,7 @@ const TrustSection = () => {
                   {selectedCert.title}
                 </h4>
                 <div className="flex items-center space-x-3">
-                  <a
-                    href={selectedCert.image}
-                    download={`${selectedCert.title.replace(/\s+/g, '-').toLowerCase()}.png`}
-                    className="p-3 bg-white/10 hover:bg-primary hover:text-black text-white rounded-full transition-colors backdrop-blur-md border border-white/20 hover:border-primary shadow-lg"
-                    title="Download Certificate"
-                  >
-                    <FiDownload className="w-5 h-5" />
-                  </a>
+
                   <button
                     onClick={() => setSelectedCert(null)}
                     className="p-3 bg-white/10 hover:bg-red-500 text-white rounded-full transition-colors backdrop-blur-md border border-white/20 hover:border-red-500 shadow-lg"
