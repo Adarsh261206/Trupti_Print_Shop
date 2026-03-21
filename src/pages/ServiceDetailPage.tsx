@@ -1,12 +1,23 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { services } from '../utils/services'
 import XeroxCalculator from '../components/calculator/XeroxCalculator'
 
 function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    // @ts-ignore
+    if (window.lenis) {
+      // @ts-ignore
+      window.lenis.scrollTo(0, { immediate: true })
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [id])
+
   const service = services.find((s) => s.id === id)
   const [activeTab, setActiveTab] = useState<string>(service?.offeredServices?.length ? 'services' : 'documents')
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)

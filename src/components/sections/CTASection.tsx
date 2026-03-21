@@ -82,13 +82,18 @@ const CTASection = () => {
             </div>
             <div>
               <p className="text-gray-400 mb-2">Phone</p>
-              <a href="tel:+918691917227" className="text-primary font-bold hover:text-yellow-400 transition text-lg">
-                +91 86919 17227
-              </a>
+              <div className="flex flex-col space-y-2">
+                <a href="tel:+918691917227" className="text-primary font-bold hover:text-yellow-400 transition text-lg">
+                  +91 86919 17227
+                </a>
+                <a href="tel:+919987740474" className="text-primary font-bold hover:text-yellow-400 transition text-lg">
+                  +91 99877 40474
+                </a>
+              </div>
             </div>
             <div>
               <p className="text-gray-400 mb-2">Location</p>
-              <p className="text-white font-bold">CSHOP NO 12, SIDDHIVINAYAK PLAZA, Diva Shil Rd, behind GOPAL DAIRY, Samdhan Nagar, Prashant Nagar, Sadguru Nagar, Diva</p>
+              <p className="text-white font-bold">Shop No 12, Siddhivinayak Plaza, Diva Shil Rd, behind Gopal Dairy, Samdhan Nagar, Prashant Nagar, Sadguru Nagar, Diva</p>
               <p className="text-gray-300">Thane, Maharashtra 400612</p>
             </div>
           </div>

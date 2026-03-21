@@ -136,9 +136,14 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-gray-300">
               <div>
                 <p className="text-primary font-semibold mb-1">Phone</p>
-                <a href="tel:+918691917227" className="hover:text-primary transition">
-                  +91 86919 17227
-                </a>
+                <div className="flex flex-col space-y-1">
+                  <a href="tel:+918691917227" className="hover:text-primary transition">
+                    +91 86919 17227
+                  </a>
+                  <a href="tel:+919987740474" className="hover:text-primary transition">
+                    +91 99877 40474
+                  </a>
+                </div>
               </div>
               <div>
                 <p className="text-primary font-semibold mb-1">Hours</p>
