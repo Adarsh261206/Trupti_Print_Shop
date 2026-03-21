@@ -2,9 +2,13 @@ import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 
 const HeroSection = () => {
-  const [isReady, setIsReady] = useState(false)
+  const [isReady, setIsReady] = useState(() => {
+    return sessionStorage.getItem('splashShown') === 'true'
+  })
 
   useEffect(() => {
+    if (isReady) return
+
     const handleSplashComplete = () => setIsReady(true)
     window.addEventListener('splashComplete', handleSplashComplete)
 
@@ -17,7 +21,7 @@ const HeroSection = () => {
       window.removeEventListener('splashComplete', handleSplashComplete)
       clearTimeout(timer)
     }
-  }, [])
+  }, [isReady])
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {

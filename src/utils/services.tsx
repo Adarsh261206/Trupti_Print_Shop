@@ -12,6 +12,7 @@ import {
   FiUserCheck,
   FiHeart,
   FiBook,
+  FiGlobe,
 } from 'react-icons/fi'
 
 export interface Service {
@@ -79,13 +80,13 @@ export const services: Service[] = [
   {
     id: 'pan-card',
     title: 'PAN Card',
-    shortDesc: 'Pan card application and assistance',
+    shortDesc: 'NSDL Authorized center',
     fullDesc:
       'NSDL PAN CARD AUTHORIZED CENTER. Complete assistance with PAN card application including form filling, verification, and submission to Income Tax Department.',
     icon: <FiCreditCard />,
     image: '/pan-card.webp',
     processingTime: '7-10 business days',
-    charges: ['₹100-150 service fee'],
+    charges: ['Contact for pricing'],
     documents: ['Aadhar card', 'Passport/Voter ID/Driving License', 'Address Proof', 'Photograph'],
     offeredServices: [
       'New PAN Card Application',
@@ -113,7 +114,7 @@ export const services: Service[] = [
     icon: <FiUser />,
     image: '/Aadhar.png',
     processingTime: '5-7 business days',
-    charges: ['₹50-100 service fee'],
+    charges: ['Contact for pricing'],
     documents: ['Current Aadhar card', 'New address proof', 'Identification document'],
     offeredServices: [
       'New Aadhar Card (3 months to 12 years age only)',
@@ -186,9 +187,9 @@ export const services: Service[] = [
     fullDesc:
       'We help you with various banking services including account opening, document verification, and forms submission.',
     icon: <FiHome />,
-    image: '/Bank-services.jpg',
+    image: '/bank.png',
     processingTime: 'Varies',
-    charges: ['₹50-200 depending on service'],
+    charges: ['Contact for pricing'],
     documents: ['Identification and address proof', 'Bank-specific documents as required'],
     faq: [
       {
@@ -208,7 +209,7 @@ export const services: Service[] = [
     fullDesc:
       'Fast and secure money transfer services for domestic and international transactions. Competitive rates with minimal processing time.',
     icon: <FiSend />,
-    image: '/money-tranfer.webp',
+    image: '/moneytransfer.jpg',
     processingTime: 'Real-time to 2 business days',
     charges: ['Varies by amount and destination'],
     documents: ['Sender ID proof', 'Recipient details', 'Purpose of transfer'],
@@ -254,7 +255,7 @@ export const services: Service[] = [
     icon: <FiUserCheck />,
     image: '/E-shram-Card.webp',
     processingTime: '2-3 days',
-    charges: ['₹50-100 service fee'],
+    charges: ['₹200 service fee'],
     documents: ['Aadhar card with linked mobile number', 'Bank account details', 'Nominee details'],
     faq: [
       {
@@ -276,7 +277,7 @@ export const services: Service[] = [
     icon: <FiHeart />,
     image: '/ayushman-card.jpg',
     processingTime: '3-5 business days',
-    charges: ['₹50-100 service fee'],
+    charges: ['₹200 service fee'],
     documents: ['Aadhar card with linked mobile number', 'Ration card or address proof', 'Nominee details'],
     faq: [
       {
@@ -375,7 +376,7 @@ export const services: Service[] = [
     fullDesc:
       'Assistance with Gumasta (Shop & Establishment Certificate) registration, which is legally required to operate commercial establishments and shops.',
     icon: <FiHome />,
-    image: '/Gumasta.png', // Placeholder
+    image: '/gumasta1.jpeg', // Placeholder
     processingTime: '5-10 business days',
     charges: ['Contact for pricing'],
     documents: [
@@ -400,7 +401,7 @@ export const services: Service[] = [
     fullDesc:
       'Complete assistance with official name change procedures in the Gazette. This is legally required for updating names on certificates after marriage, spelling mistakes, or personal preference.',
     icon: <FiFileText />,
-    image: '/gazette.webp', // Placeholder
+    image: '/gazzete.jpeg', // Placeholder
     processingTime: '15-30 days',
     charges: ['Contact for pricing'],
     documents: [
@@ -500,7 +501,7 @@ export const services: Service[] = [
     fullDesc:
       'Fast and secure online bill payment services. Skip the long lines and pay your electricity bills, LIC premiums, and credit card bills directly with us.',
     icon: <FiFileText />,
-    image: '/maha.webp', // Placeholder
+    image: '/tor-maha.png',
     processingTime: 'Instant',
     charges: ['Nominal service charge applies'],
     documents: [
@@ -542,6 +543,38 @@ export const services: Service[] = [
       {
         question: 'Can you help file the missing report online?',
         answer: 'Yes, we can assist you with filing the necessary lost report online.',
+      },
+    ],
+  },
+  {
+    id: 'india-passport',
+    title: 'India Passport',
+    shortDesc: 'New passport application and renewal services',
+    fullDesc:
+      'Complete assistance with Indian Passport applications, including new passports, renewals, and Tatkaal services. We guide you through form filling, document verification, and appointment scheduling.',
+    icon: <FiGlobe />,
+    image: '/passport12.jpg',
+    processingTime: '15-30 days (Normal) / 3-5 days (Tatkaal)',
+    charges: ['Contact for pricing'],
+    documents: [
+      'Aadhar Card',
+      'PAN Card / Voter ID',
+      'Birth Certificate or School Leaving Certificate',
+      'Bank Passbook or Address Proof'
+    ],
+    offeredServices: [
+      'Fresh Passport Application',
+      'Passport Renewal / Re-issue',
+      'Tatkaal Passport'
+    ],
+    faq: [
+      {
+        question: 'What is the difference between Normal and Tatkaal passport?',
+        answer: 'Normal passports usually take 15-30 days for processing, while Tatkaal passports are expedited and typically issued within 3-5 days with an additional fee.',
+      },
+      {
+        question: 'Is police verification mandatory?',
+        answer: 'Yes, police verification is usually required for fresh passports and sometimes for renewals.',
       },
     ],
   },
