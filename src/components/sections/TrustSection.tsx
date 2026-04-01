@@ -57,7 +57,13 @@ const TrustSection = () => {
     { id: 1, title: 'MSME Udyam Registration', image: '/1.png' },
     { id: 2, title: 'PAY1 Money Transfer Authorization', image: '/2.png' },
     { id: 3, title: 'Business Certification', image: '/3.png' },
-    { id: 4, title: 'Union Bank of India - Bank Mitra', image: '/4.png' }
+    { id: 4, title: 'Union Bank of India - Bank Mitra', image: '/4.png' },
+    { id: 5, title: 'Authorized Service Center', image: '/5.png' },
+    { id: 6, title: 'Official Partnership Certificate', image: '/6.png' },
+    { id: 7, title: 'Verified Business Partner', image: '/7.png' },
+    { id: 8, title: 'Certified Excellence Award', image: '/8.png' },
+    { id: 9, title: 'Premium Service Provider', image: '/9.png' },
+    { id: 10, title: 'Government Recognized Entity', image: '/10.png' }
   ]
 
   const containerVariants = {
@@ -123,6 +129,55 @@ const TrustSection = () => {
           ))}
         </motion.div>
 
+        {/* Owners Section */}
+        <div className="mt-8 mb-24 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <h3 className="text-3xl sm:text-4xl font-bold mb-4 text-heading">Meet Our Founders</h3>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              The visionaries behind our services, dedicated to providing excellence and reliability.
+            </p>
+          </motion.div>
+
+          <div className="flex flex-col md:flex-row justify-center items-center gap-12 max-w-5xl mx-auto">
+            {/* Owner 1 */}
+            <motion.div
+              variants={itemVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
+              whileHover={{ y: -5 }}
+              className="flex flex-col items-center bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 w-full max-w-sm hover:border-primary/20 transition-all duration-300 group"
+            >
+              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden mb-6 border-4 border-white shadow-xl group-hover:border-primary/20 transition-all duration-300">
+                <img src="/owner1.png" alt="Trupti Niwas Gawade" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <h4 className="text-2xl font-bold text-black mb-2 text-center">Trupti Niwas Gawade</h4>
+              <p className="text-primary font-semibold mb-4 text-center">Co-Founder</p>
+            </motion.div>
+
+            {/* Owner 2 */}
+            <motion.div
+              variants={itemVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
+              whileHover={{ y: -5 }}
+              className="flex flex-col items-center bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 w-full max-w-sm hover:border-primary/20 transition-all duration-300 group"
+            >
+              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden mb-6 border-4 border-white shadow-xl group-hover:border-primary/20 transition-all duration-300">
+                <img src="/owner2.jpeg" alt="Niwas Mahadev Gawade" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <h4 className="text-2xl font-bold text-black mb-2 text-center">Niwas Mahadev Gawade</h4>
+              <p className="text-primary font-semibold mb-4 text-center">Co-Founder</p>
+            </motion.div>
+          </div>
+        </div>
+
         {/* Certificates Section */}
         <div className="mt-12 rounded-3xl bg-black p-8 sm:p-12 border border-yellow-400/20 relative overflow-hidden">
           {/* Futuristic Background Accents */}
@@ -175,37 +230,37 @@ const TrustSection = () => {
                   whileHover={{ y: -10 }}
                   className="snap-center shrink-0 w-[280px] sm:w-[320px] group/card relative bg-[#111111] border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-400/50 transition-all duration-300 flex flex-col hover:shadow-[0_0_30px_rgba(255,215,0,0.15)]"
                 >
-                {/* Image Preview Container */}
-                <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-white/5 p-4 flex items-center justify-center">
-                  <motion.div
-                    className="w-full h-full relative rounded-lg overflow-hidden shadow-lg border border-white/10 group-hover:border-yellow-400/30 transition-colors"
-                  >
-                    <motion.img
-                      src={cert.image}
-                      alt={cert.title}
-                      className="w-full h-full object-contain filter drop-shadow-md"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.4 }}
-                    />
-                  </motion.div>
-                </div>
+                  {/* Image Preview Container */}
+                  <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-white/5 p-4 flex items-center justify-center">
+                    <motion.div
+                      className="w-full h-full relative rounded-lg overflow-hidden shadow-lg border border-white/10 group-hover:border-yellow-400/30 transition-colors"
+                    >
+                      <motion.img
+                        src={cert.image}
+                        alt={cert.title}
+                        className="w-full h-full object-contain filter drop-shadow-md"
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.4 }}
+                      />
+                    </motion.div>
+                  </div>
 
-                {/* Card Content */}
-                <div className="p-6 flex flex-col flex-grow">
-                  <h4 className="text-lg font-bold text-white mb-4 flex-grow line-clamp-2">
-                    {cert.title}
-                  </h4>
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setSelectedCert(cert)}
-                    className="w-full py-3 px-4 bg-primary/10 text-primary hover:bg-primary hover:text-black font-semibold rounded-xl text-sm transition-colors border border-primary/20 hover:border-primary flex items-center justify-center space-x-2"
-                  >
-                    <span>View Certificate</span>
-                  </motion.button>
-                </div>
-              </motion.div>
-            ))}
+                  {/* Card Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h4 className="text-lg font-bold text-white mb-4 flex-grow line-clamp-2">
+                      {cert.title}
+                    </h4>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setSelectedCert(cert)}
+                      className="w-full py-3 px-4 bg-primary/10 text-primary hover:bg-primary hover:text-black font-semibold rounded-xl text-sm transition-colors border border-primary/20 hover:border-primary flex items-center justify-center space-x-2"
+                    >
+                      <span>View Certificate</span>
+                    </motion.button>
+                  </div>
+                </motion.div>
+              ))}
             </motion.div>
           </div>
         </div>
