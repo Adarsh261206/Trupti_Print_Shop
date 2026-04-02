@@ -147,8 +147,7 @@ export default function Footer() {
               </div>
               <div>
                 <p className="text-primary font-semibold mb-1">Hours</p>
-                <p>Mon - Sat: 10 AM - 7 PM</p>
-                <p>Sun: 12 PM - 6 PM</p>
+                <p>Mon - Sun: 9 AM - 9 PM</p>
               </div>
               <div>
                 <p className="text-primary font-semibold mb-1">Address</p>
