@@ -77,8 +77,8 @@ const CTASection = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
               <p className="text-gray-400 mb-2">Working Hours</p>
-              <p className="text-white font-bold">Mon - Sat: 10 AM - 7 PM</p>
-              <p className="text-gray-300">Sun: 12 PM - 6 PM</p>
+              <p className="text-white font-bold">Mon - Sun: 9 AM - 9 PM</p>
+              {/*<p className="text-gray-300">Sun: 12 PM - 6 PM</p>*/}
             </div>
             <div>
               <p className="text-gray-400 mb-2">Phone</p>

@@ -187,7 +187,7 @@ export const services: Service[] = [
     fullDesc:
       'We help you with various banking services including account opening, document verification, and forms submission.',
     icon: <FiHome />,
-    image: '/bank.png',
+    image: '/bank1.png',
     processingTime: 'Varies',
     charges: ['Contact for pricing'],
     documents: ['Identification and address proof', 'Bank-specific documents as required'],
@@ -209,7 +209,7 @@ export const services: Service[] = [
     fullDesc:
       'Fast and secure money transfer services for domestic and international transactions. Competitive rates with minimal processing time.',
     icon: <FiSend />,
-    image: '/moneytransfer.jpg',
+    image: '/money.png',
     processingTime: 'Real-time to 2 business days',
     charges: ['Varies by amount and destination'],
     documents: ['Sender ID proof', 'Recipient details', 'Purpose of transfer'],
@@ -275,7 +275,7 @@ export const services: Service[] = [
     fullDesc:
       'Complete assistance with Ayushman Bharat - PM-JAY scheme registration. Provides free health insurance coverage up to ₹5 lakh.',
     icon: <FiHeart />,
-    image: '/ayushman-card.jpg',
+    image: '/AYUSHMANCARDLOGO.jpeg',
     processingTime: '3-5 business days',
     charges: ['₹200 service fee'],
     documents: ['Aadhar card with linked mobile number', 'Ration card or address proof', 'Nominee details'],

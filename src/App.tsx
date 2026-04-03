@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Lenis from 'lenis'
-import { SpeedInsights } from '@vercel/speed-insights/react'
-import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import FloatingButtons from './components/layout/FloatingButtons'
@@ -69,8 +67,6 @@ function App() {
         </main>
         <Footer />
         <FloatingButtons />
-        <SpeedInsights />
-        <Analytics />
       </div>
     </Router>
   )
